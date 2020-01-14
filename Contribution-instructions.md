@@ -48,6 +48,10 @@ As an example:
 
 env.db() will then parse this into a DATABASE dict automatically for Djangos use in settings.
 
+You'll need to paste this into your command line:
+
+$ `export DATABASE_URL=postgres://postgres:docker@127.0.0.1:5432/postgres` where `postgres` is the username and `docker` is the `POSTGRESS_PASSWORD` you specified previously. 
+
 ### Set up Postgres locally:
 
 1. Install Postgress ([using brew](https://gist.github.com/ibraheem4/ce5ccd3e4d7a65589ce84f2a3b7c23a3), if on mac)
