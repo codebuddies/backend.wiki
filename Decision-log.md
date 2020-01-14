@@ -6,7 +6,7 @@
 
 ## December 9th, 2019
 
-### Choose Django + Postgres over Go, Node, and Serverless  (!)
+### Choose Django + Postgres over Go, Node, and Serverless
 We selected Django with the Django REST Framework because it:
 * provides a common framework for building REST services
 * provides an opportunity for those learning Python to contribute
