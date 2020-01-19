@@ -14,6 +14,8 @@ Crowdsourced brainstorm of problems we want to solve: https://pad.riseup.net/p/B
 
 ---
 
+## NOTE: Instead of following the instructions below, please try out https://github.com/codebuddies/django-concept/pull/44. Thank you!
+
 You can either set up Postgres locally or using Docker.
 
 ### Set up Postgres with Docker:
