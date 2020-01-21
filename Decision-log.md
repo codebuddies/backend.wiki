@@ -1,5 +1,16 @@
 ## January 14th, 2020
 
+### Use the taggit library
+When a user clicks on a tag, we should show a sample of resources/hangouts/learning paths/notes/projects/groups associated with that tag (paginated)
+
+In essence, tags are “global” — and should be editable/creatable by a moderator population
+
+We looked more into the docs for django-taggit and researched using that in conjunction with DRF.
+
+Decided on https://github.com/jazzband/django-taggit for its:
+- ease of use
+- because a global tag manager makes more sense for our uses cases (global tags that would span across models)
+
 ## December 19th, 2019
 
 ### Use JSON web tokens instead of sessions 
