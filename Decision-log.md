@@ -1,5 +1,5 @@
 ## February 5th, 2020
-Explored and decided not to use Auth0 for following reasons:
+### Explored and decided not to use Auth0 for following reasons:
 - no role management
 - > “Customer agreements are in place with each Auth0 customer. These agreements cover data transfers to third parties that may occur as part of Auth0’s provision of its services to the customer.”
 - expensive after 7000 users (and we hope to scale)
