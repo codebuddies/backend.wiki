@@ -1,106 +1,57 @@
-## Mac
-# Django proof-of-concept for CodeBuddies V3
+**Note:** This is a working document. When we have settled on a reasonable structure to our Contributing Guidelines, the contents of this document should be moved to `CONTRIBUTING.md` in line with [GitHub guidance](https://help.github.com/en/github/building-a-strong-community/setting-guidelines-for-repository-contributors).
 
-Background: https://github.com/codebuddies/codebuddies/issues/1136
+***
 
-The API spec all the proof-of-concepts: https://app.swaggerhub.com/apis-docs/billglover/CodeBuddies/0.0.1
+## Table of Contents
 
-Crowdsourced brainstorm of problems we want to solve: https://pad.riseup.net/p/BecKdThFsevRmmG_tqFa-keep
+1. [Code of Conduct](#code-of-conduct)
+2. [I have a Question](#i-have-a-question)
+3. [Who can Contribute?](#who-can-contribute)
+4. [How do I Contribute?](#how-do-i-contribute)
+   1. [Reporting Bugs](#reporting-bugs)
+   2. [Suggesting Enhancements](#suggesting-enhancements)
+   3. [Your first Code Contribution](#your-first-code-contribution)
+   4. [Your first Documentation Contribution](#your-first-documentation-contribution)
+   5. [Your first Community Contribution](#your-first-community-contribution)
+5. [Style Guides](#style-guides)
+   1. [All things Git](#all-things-git)
+   2. [Documentation](#documentation)
+   3. [Python](#python)
 
-# Setup
+## Code of Conduct
 
-- Fork this repo
-- Make sure you have Python 3 and Postgres 11.1 installed
+## I have a Question
 
----
+## Who can Contribute?
 
-## NOTE: Instead of following the instructions below, please try out https://github.com/codebuddies/django-concept/pull/44. Thank you!
+## How do I Contribute?
 
-You can either set up Postgres locally or using Docker.
+### Reporting Bugs
 
-### Set up Postgres with Docker:
+### Suggesting Enhancements
 
-[Docker](https://www.docker.com/) makes it easy to [install and manage Postgres](https://hackernoon.com/dont-install-postgres-docker-pull-postgres-bee20e200198).
+We welcome enhancement requests, no matter how simple or complex they may be. Before requesting an enhancement we do ask that you have a look through issues tagged `enhancement` to see if your request has been raised already. Please also take a look at this crowdsourced summary of [problems we want to solve](https://pad.riseup.net/p/BecKdThFsevRmmG_tqFa-keep).
 
-With Docker installed, try the following steps:
+Remember, not all features will be implemented. If we've decided not to proceed with an enhancement, we do aim to provide a clear articulation of why the decision was made.
 
-1. `$ docker pull postgres:11.1` (you are pulling in a docker image)
-2. `$ mkdir -p $HOME/docker/volumes/postgres`
-3. `$ docker run --rm --name pg-docker -e POSTGRES_PASSWORD=docker -d -p 5432:5432 -v $HOME/docker/volumes/postgres:/var/lib/postgresql/data postgres`
+### Your first Contribution to Code
 
-Double check that your postgres image is running by typing `docker ps`. You should see something like this:
+### Your first Contribution to Documentation
 
-```
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
-a843c5s6d5cf        postgres            "docker-entrypoint.s…"   17 minutes ago      Up 17 minutes       0.0.0.0:5432->5432/tcp   pg-docker
-```
+### Your first Contribution to Maintenance
 
-Postgres should then be accessible via localhost, e.g. from Django or with the psql command line tool:
+## Style Guides
 
-```$ psql -h localhost -U postgres -d postgres```
+### All things Git
 
-Type in the password you specified before (`docker`) as the password.
+Create a branch before working on an issue. Please follow our branch naming convention: `issue-123-decsription`.
 
-With the new settings file using django-environ, django will expect an env variable (either in the environment or in a .env file) called DATABASE_URL. It should take this form:
+* `issue` - the word 'issue' without quotes
+* `123` - the issue number you will be working on
+* `description` - a brief (2-3 word) hyphen separated description of what you will do
 
-```postgres://{user}:{password}@{hostname}:{port}/{database-name}```
+**Example:** `issue-44-docker-environment`
 
-As an example:
-```postgres://silly_username:a_password@localhost:5342/your_db_name_here```
+### Documentation
 
-env.db() will then parse this into a DATABASE dict automatically for Djangos use in settings.
-
-You'll need to paste this into your command line:
-
-$ `export DATABASE_URL=postgres://postgres:docker@127.0.0.1:5432/postgres` where `postgres` is the username and `docker` is the `POSTGRESS_PASSWORD` you specified previously. 
-
-### Set up Postgres locally:
-
-1. Install Postgress ([using brew](https://gist.github.com/ibraheem4/ce5ccd3e4d7a65589ce84f2a3b7c23a3), if on mac)
-
-2. Follow the steps at [https://wiki.postgresql.org/wiki/First_steps](https://wiki.postgresql.org/wiki/First_steps)
-
----
-
-In the command line, run some commands to create a user, create a database, and install requirements:
-
-- Create a user: `$ createuser --interactive --pwprompt`
-- Create a database in Postgres called cbv3_django_prototype by typing `$ createdb cbv3_django_prototype`
-- Type `$ pip install -r requirements/local.txt`
-
-# Proof-of-concept Goals
-
-A resource datastore
-
-- save resource
-- delete resource
-- update resource
-- list resource
-- search resources
-
-Resource:
-
-- title
-- description
-- type
-- credit
-- url
-- referrer
-
-The start of a resource bookmarking/archiving service.
-
-- Calendar/hangouts
-  - How easy would it be to make a calendar widget that lets users block out times they're free for hangouts?
-
-# Findings
-
-# Technologies Used
-
-
-## Linux 
-
-
-## Windows
-
-
-## Docker
+### Python
