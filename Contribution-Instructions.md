@@ -44,6 +44,8 @@ Remember, not all features will be implemented. If we've decided not to proceed 
 
 ### All things Git
 
+#### Branching
+
 Create a branch before working on an issue. Please follow our branch naming convention: `issue-123-decsription`.
 
 * `issue` - the word 'issue' without quotes
@@ -52,6 +54,12 @@ Create a branch before working on an issue. Please follow our branch naming conv
 
 **Example:** `issue-44-docker-environment`
 
+#### Creating a PR
+
+#### Reviewing PRs
+
 ### Documentation
 
 ### Python
+
+#### Migrations
