@@ -45,6 +45,14 @@ The table below outlines the environment variables that need to be set. Environm
 
 A [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy) sits in front of the Django application. We are using Traefik. It is deployed as a service using Docker Compose and exposes port 80 and 443 on the host network. It listens to Docker for new services being deployed (`app_staging` and `app_prod`) and sets up inbound routes appropriately. It also handles the provision and renewal of [LetsEncrypt](https://letsencrypt.org) certificates.
 
+The reverse proxy needs to be deployed manually. Ensure the `DO_AUTH_TOKEN` environment variable is set and run the following command as the `cb` user.
+
+```plain
+docker-compose -f docker-compose-proxy.yaml up -d
+```
+
+You should now be good to trigger GitHub Actions.
+
 #### Domains
 
 Domains and DNS are handled by Digital Ocean. Records were created as shown below. The IP address used is the address of the droplet hosting the Django application.
