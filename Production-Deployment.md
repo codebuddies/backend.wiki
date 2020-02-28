@@ -8,7 +8,7 @@ A single host was created for both staging and production environments using the
 
 ```plain
 doctl auth init --context=cb
-doctl --context=cb compute droplet create api --enable-backups --enable-monitoring --image=docker-18-04 --region=sfo2 --size=s-1vcpu-1gb --ssh-keys=26664376 --tag-names=v3
+doctl --context=cb compute droplet create backend --enable-backups --enable-monitoring --image=docker-18-04 --region=sfo2 --size=s-1vcpu-1gb --ssh-keys=26664376 --tag-names=v3
 ```
 
 A new user has been created to run the applications. The password is long, complex and is not known. It should not be needed.
