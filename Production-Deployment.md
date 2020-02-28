@@ -35,6 +35,18 @@ The table below outlines the environment variables that need to be set:
 
 Our web server acts as a [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy) in front of the Django application. We are using Nginx as the web server. it is deployed as a service using Docker Compose and exposes port 80 on the host network. All requests are forwarded to the Django application on port 8000.
 
+## Domains
+
+Domains and DNS are handled by Digital Ocean. Records were created as shown below. The IP address used is the address of the droplet hosting the Django application.
+
+* api.codebuddies.org
+* api-staging.codebuddies.org
+
+```plain
+doctl --context=cb compute domain records create codebuddies.org --record-name=api --record-data=165.227.21.195 --record-type=A
+doctl --context=cb compute domain records create codebuddies.org --record-name=api-staging --record-data=165.227.21.195 --record-type=A
+```
+
 ## Pipeline
 
 ## Edge Cases
