@@ -18,6 +18,13 @@ adduser cb
 usermod -aG docker cb
 ```
 
+The firewall needs to be opened up.
+
+```plain
+ufw allow http
+ufw allow https
+```
+
 #### Application
 
 Our Django application is packaged as a Docker image. It is deployed as a service using Docker Compose. It listens on port 8000 on the container network. This port is not exposed outside the container network as all inbound requests come from the web server. No volumes are mounted as all code and dependencies are contained within the image.
