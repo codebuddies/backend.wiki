@@ -15,6 +15,13 @@ A user has been created for the CodeBuddies Backend application: `cb_app`.
 
 ### Application
 
+To create the Digital Ocean host use the following command. You will need to authenticate using a personal access token.
+
+```plain
+doctl auth init --context=cb
+doctl --context=cb compute droplet create api --enable-backups --enable-monitoring --image=docker-18-04 --region=sfo2 --size=s-1vcpu-1gb --ssh-keys=26664376 --tag-names=v3
+```
+
 Our Django application is packaged as a Docker image. It is deployed as a service using Docker Compose. It listens on port 8000 on the container network. This port is not exposed outside the container network as all inbound requests come from the web server. No volumes are mounted as all code and dependencies are contained within the image.
 
 The table below outlines the environment variables that need to be set:
