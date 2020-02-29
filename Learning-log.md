@@ -1,7 +1,6 @@
 ## General learnings
 - OMG dockerizing everything actually does make setup easier. @bengineerdavis, @d3vild06, and everyone  who  asked about it: you were right. (Linda)
-- querysets() are lazy.  The result of a query from a DB is inherently unordered.  
-* If I have three different querysets() that each pull an attribute from an object in a model at different times, zip()-ing them together without sorting them will not put each associated attribute together with its siblings.
+- querysets() are lazy.  The result of a query from a DB is inherently unordered. If I have three different querysets() that each pull an attribute from an object in a model at different times, zip()-ing them together without sorting them will not put each associated attribute together with its siblings. (Bethany)
 
 ## How do I check out a PR from a fork?
 
