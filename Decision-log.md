@@ -1,3 +1,9 @@
+## March 29th, 2020
+
+Codecov for tracking test coverage: https://codecov.io/gh/codebuddies/backend/tree/master/project
+
+See: https://github.com/codebuddies/backend/pull/122
+
 ## February 5th, 2020
 ### Explored and decided not to use Auth0 for following reasons:
 - no role management
